@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   Happy Harvest Poultry — global polish.
+
+   Palette sampled from the logo crest:
+     navy #1d3557 · gold #e4a83c · red #d80818 · mist #c0ccd8
+   --------------------------------------------------------------------------- */
+
+@theme {
+  --color-hh-navy: #1d3557;
+  --color-hh-navy-soft: #2c4f73;
+  --color-hh-navy-mist: #5c7b9c;
+  --color-hh-gold: #e4a83c;
+  --color-hh-gold-deep: #c88f28;
+  --color-hh-red: #d80818;
+  --color-hh-mist: #c0ccd8;
+}
+
+/* Entrance animations, referenced as animate-[fadeIn_...] / animate-[fadeUp_...] */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: none; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Prevent the fixed backdrop blobs from generating a horizontal scrollbar. */
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* --- Focus: one consistent gold ring everywhere, keyboard users only. ------ */
+:focus-visible {
+  outline: 2px solid var(--color-hh-gold);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+/* --- Interactive defaults -------------------------------------------------- */
+button:not(:disabled),
+select:not(:disabled),
+[role="button"] {
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.15s ease;
+}
+
+/* A small press response makes controls feel physical. */
+button:not(:disabled):active {
+  transform: scale(0.975);
+}
+
+/* Table rows: gold-tinted hover instead of flat grey. */
+tbody tr {
+  transition: background-color 0.25s ease;
+}
+
+/* --- Inputs: translucent so panels behind them stay visible ---------------- */
+input:not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background-color: rgb(255 255 255 / 0.6);
+  backdrop-filter: blur(4px);
+  transition:
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):hover:not(:disabled),
+select:hover:not(:disabled),
+textarea:hover:not(:disabled) {
+  background-color: rgb(255 255 255 / 0.85);
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus,
+select:focus,
+textarea:focus {
+  background-color: rgb(255 255 255 / 0.95);
+  box-shadow: 0 0 0 3px rgb(228 168 60 / 0.18);
+}
+
+/* --- Scrollbars ------------------------------------------------------------ */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(92 123 156 / 0.35) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background-color: rgb(92 123 156 / 0.3);
+  border-radius: 9999px;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background-color: rgb(92 123 156 / 0.5);
+}
+
+/* --- Respect reduced-motion ------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
